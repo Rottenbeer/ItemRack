@@ -3,6 +3,12 @@ _G[addonName] = addon
 
 local _
 
+local GetAddOnMetadata = GetAddOnMetadata or (C_AddOns and C_AddOns.GetAddOnMetadata)
+local EnableAddOn = EnableAddOn or (C_AddOns and C_AddOns.EnableAddOn)
+local DisableAddOn = DisableAddOn or (C_AddOns and C_AddOns.DisableAddOn)
+local LoadAddOn = LoadAddOn or (C_AddOns and C_AddOns.LoadAddOn)
+local IsAddOnLoaded = IsAddOnLoaded or (C_AddOns and C_AddOns.IsAddOnLoaded)
+local GetAddOnInfo = GetAddOnInfo or (C_AddOns and C_AddOns.GetAddOnInfo)
 local wowver, wowbuild, wowbuilddate, wowtoc = GetBuildInfo()
 ItemRack.Version = GetAddOnMetadata(addonName, "Version")
 
@@ -14,6 +20,9 @@ if not GetMouseFocus and GetMouseFoci then
           return GetMouseFoci()[1]
       end
 end
+
+local CastingInfo = CastingInfo or UnitCastingInfo
+local ChannelInfo = ChannelInfo or UnitChannelInfo
 
 function ItemRack.IsClassic()
 	return WOW_PROJECT_ID == WOW_PROJECT_CLASSIC

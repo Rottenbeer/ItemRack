@@ -1,3 +1,5 @@
+local EnableAddOn = EnableAddOn or (C_AddOns and C_AddOns.EnableAddOn)
+local LoadAddOn = LoadAddOn or (C_AddOns and C_AddOns.LoadAddOn)
 ItemRack.Docking = {} -- temporary table for current docking potential
 
 ItemRack.BracketInfo = { ["TOP"] = {36,12,.25,.75,0,.25}, -- bracket construction info

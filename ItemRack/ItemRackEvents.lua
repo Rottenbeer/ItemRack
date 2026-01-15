@@ -1,3 +1,4 @@
+local LoadAddOn = LoadAddOn or (C_AddOns and C_AddOns.LoadAddOn)
 --[[ Default event definitions
 
 	Events can be one of four types:
