@@ -4,6 +4,9 @@ _G[addonName] = addon
 local _
 
 local wowver, wowbuild, wowbuilddate, wowtoc = GetBuildInfo()
+local GetAddOnMetadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
+local EnableAddOn = C_AddOns and C_AddOns.EnableAddOn or EnableAddOn
+local LoadAddOn = C_AddOns and C_AddOns.LoadAddOn or LoadAddOn
 ItemRack.Version = GetAddOnMetadata(addonName, "Version")
 
 -- by Mikinho - Fix for latest update for Classic Era/SoD v11504
