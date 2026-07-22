@@ -1,6 +1,13 @@
 local addonName, addon = ...
 _G[addonName] = addon
 
+-- #Issue: Blizzard removed the global AddOn API functions in favour of the C_AddOns namespace, breaking ItemRack on load	-- #Fix: Fall back to the C_AddOns equivalents when the old globals are gone
+if not GetAddOnMetadata and C_AddOns then GetAddOnMetadata = C_AddOns.GetAddOnMetadata end
+if not LoadAddOn and C_AddOns then LoadAddOn = C_AddOns.LoadAddOn end
+if not EnableAddOn and C_AddOns then EnableAddOn = C_AddOns.EnableAddOn end
+if not DisableAddOn and C_AddOns then DisableAddOn = C_AddOns.DisableAddOn end
+if not IsAddOnLoaded and C_AddOns then IsAddOnLoaded = C_AddOns.IsAddOnLoaded end
+
 local _
 
 local wowver, wowbuild, wowbuilddate, wowtoc = GetBuildInfo()
@@ -2069,7 +2076,8 @@ function ItemRack.SetSetBindings()
 	end
 	if retryCount > 3 then return end
 	local bindingSet = GetCurrentBindingSet()
-	if not bindingSet or not (Enum.BindingSet and tContains(Enum.BindingSet, bindingSet)) then
+	-- #Issue: Enum.BindingSet doesn't contain GetCurrentBindingSet()'s value on Classic Era, so this always failed and silently gave up without ever binding keys	-- #Fix: Only wait on bindingSet actually being unset, not on Enum.BindingSet membership
+	if not bindingSet then
 		retryCount = retryCount + 1
 		C_Timer.After(5, function()
 			ItemRack.SetSetBindings()
@@ -2083,7 +2091,8 @@ function ItemRack.SetSetBindings()
 				button = _G[buttonName] or CreateFrame("Button",buttonName,nil,"SecureActionButtonTemplate")
 
 				button:SetAttribute("type","macro")
-				local macrotext = "/script ItemRack.RunSetBinding(\""..i.."\")\n"
+				-- #Issue: Mixing an insecure /script line with protected /equipslot commands in the same macro is silently blocked, so the whole hotkey does nothing when pressed	-- #Fix: Run the insecure call from PostClick instead, leaving only the protected commands in the macro itself
+				local macrotext = ""
 				for slot = 16, 18 do
 					if ItemRackUser.Sets[i].equip[slot] then
 						local name,_,_,_,_,_,_,_,_,_ = GetItemInfo("item:"..ItemRackUser.Sets[i].equip[slot])
@@ -2093,6 +2102,7 @@ function ItemRack.SetSetBindings()
 					end
 				end
 				button:SetAttribute("macrotext",macrotext)
+				button:SetScript("PostClick",function() ItemRack.RunSetBinding(i) end)
 				SetBindingClick(ItemRackUser.Sets[i].key,buttonName)
 			end
 		end
