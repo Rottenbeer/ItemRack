@@ -27,6 +27,8 @@
 	Whether an event is enabled is in ItemRackuser.Events.Enabled, indexed by event name
 ]]
 
+local LoadAddOn = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
+
 -- increment this value when default events are changed to deploy them to existing events
 ItemRack.EventsVersion = 18
 
