@@ -1,3 +1,6 @@
+local GetAddOnMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+local LoadAddOn = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
+local EnableAddOn = (C_AddOns and C_AddOns.EnableAddOn) or EnableAddOn
 ItemRack.Docking = {} -- temporary table for current docking potential
 
 ItemRack.BracketInfo = { ["TOP"] = {36,12,.25,.75,0,.25}, -- bracket construction info
