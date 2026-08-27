@@ -250,8 +250,8 @@ function ItemRack.InitEventHandlers()
 	handler.PLAYER_UNGHOST = ItemRack.OnLeavingCombatOrDeath
 	handler.PLAYER_ALIVE = ItemRack.OnLeavingCombatOrDeath
 	handler.PLAYER_REGEN_DISABLED = ItemRack.OnEnteringCombat
-	handler.BANKFRAME_CLOSED = ItemRack.OnBankClose
-	handler.BANKFRAME_OPENED = ItemRack.OnBankOpen
+	handler.PLAYER_INTERACTION_MANAGER_FRAME_HIDE = ItemRack.OnBankClose
+	handler.PLAYER_INTERACTION_MANAGER_FRAME_SHOW = ItemRack.OnBankOpen
 	handler.UNIT_SPELLCAST_START = ItemRack.OnCastingStart
 	handler.UNIT_SPELLCAST_STOP = ItemRack.OnCastingStop
 	handler.UNIT_SPELLCAST_SUCCEEDED = ItemRack.OnCastingStop
@@ -462,13 +462,17 @@ function ItemRack.OnLeavingPetBattle()
 	end
 end
 
-function ItemRack.OnBankClose()
-	ItemRack.BankOpen = nil
-	ItemRackMenuFrame:Hide()
+function ItemRack.OnBankClose(self, event, arg)
+	if arg == Enum.PlayerInteractionType.Banker then
+		ItemRack.BankOpen = nil
+		ItemRackMenuFrame:Hide()
+	end
 end
 
-function ItemRack.OnBankOpen()
-	ItemRack.BankOpen = 1
+function ItemRack.OnBankOpen(self, event, arg)
+	if arg == Enum.PlayerInteractionType.Banker then
+		ItemRack.BankOpen = 1
+	end
 end
 
 function ItemRack.UpdateClassSpecificStuff()
@@ -580,8 +584,8 @@ function ItemRack.InitCore()
 	ItemRackFrame:RegisterEvent("PLAYER_REGEN_DISABLED")
 	ItemRackFrame:RegisterEvent("PLAYER_UNGHOST")
 	ItemRackFrame:RegisterEvent("PLAYER_ALIVE")
-	ItemRackFrame:RegisterEvent("BANKFRAME_CLOSED")
-	ItemRackFrame:RegisterEvent("BANKFRAME_OPENED")
+	ItemRackFrame:RegisterEvent("PLAYER_INTERACTION_MANAGER_FRAME_HIDE")
+	ItemRackFrame:RegisterEvent("PLAYER_INTERACTION_MANAGER_FRAME_SHOW")
 	ItemRackFrame:RegisterEvent("CHARACTER_POINTS_CHANGED")
 	if ItemRack.IsWrath() then
 		ItemRackFrame:RegisterEvent("PLAYER_TALENT_UPDATE")
